@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zebra Stripes Table</title>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    table {
+      width: 60%;
+      border-collapse: collapse;
+      margin: 20px auto;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #333;
+      color: white;
+    }
+
+    /* Zebra stripe class */
+    .even-row {
+      background-color: #f2f2f2;
+    }
+
+    .odd-row {
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <table id="zebraTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>City</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Aditya</td>
+        <td>Ahmedabad</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Rahul</td>
+        <td>Mumbai</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Priya</td>
+        <td>Delhi</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Neha</td>
+        <td>Pune</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    $(document).ready(function () {
+      $("#zebraTable tbody tr:even").addClass("even-row");
+      $("#zebraTable tbody tr:odd").addClass("odd-row");
+    });
+  </script>
+
+</body>
+</html>

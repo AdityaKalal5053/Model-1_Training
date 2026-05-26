@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Move DIV with jQuery</title>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f6f9;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .wrapper{
+      display:flex;
+      gap:30px;
+      align-items:flex-start;
+    }
+
+    .container{
+      width:280px;
+      min-height:250px;
+      background:#fff;
+      border-radius:12px;
+      padding:20px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .container h2{
+      text-align:center;
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    .card{
+      background:linear-gradient(135deg,#4facfe,#00f2fe);
+      color:white;
+      padding:20px;
+      border-radius:10px;
+      text-align:center;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:scale(1.05);
+    }
+
+    button{
+      margin-top:20px;
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:8px;
+      background:#333;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <!-- Left Box -->
+    <div class="container" id="leftBox">
+      <h2>Container 1</h2>
+
+      <div class="card" id="moveCard">
+        🚀 Move Me
+      </div>
+
+      <button id="moveRight">
+        Move to Right →
+      </button>
+    </div>
+
+    <!-- Right Box -->
+    <div class="container" id="rightBox">
+      <h2>Container 2</h2>
+
+      <button id="moveLeft">
+        ← Move to Left
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    $(document).ready(function(){
+
+      // Move card to right container
+      $("#moveRight").click(function(){
+        $("#moveCard").appendTo("#rightBox");
+      });
+
+      // Move card back to left container
+      $("#moveLeft").click(function(){
+        $("#moveCard").appendTo("#leftBox");
+      });
+
+    });
+  </script>
+
+</body>
+</html>
