@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>React Tic Tac Toe</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel CDN -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      overflow:hidden;
+    }
+
+    .container{
+      text-align:center;
+    }
+
+    .title{
+      color:white;
+      font-size:50px;
+      margin-bottom:20px;
+      text-shadow:0 0 15px #00e5ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #00e5ff;
+      }
+      to{
+        text-shadow:0 0 25px #ffffff;
+      }
+    }
+
+    .status{
+      color:white;
+      font-size:24px;
+      margin-bottom:20px;
+      font-weight:bold;
+    }
+
+    .board{
+      display:grid;
+      grid-template-columns:repeat(3,120px);
+      gap:12px;
+      justify-content:center;
+    }
+
+    .cell{
+      width:120px;
+      height:120px;
+      background:rgba(255,255,255,0.1);
+      border-radius:20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:55px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 5px 15px rgba(0,0,0,0.3);
+      backdrop-filter:blur(5px);
+      user-select:none;
+    }
+
+    .cell:hover{
+      transform:scale(1.08);
+      background:rgba(255,255,255,0.2);
+    }
+
+    .x{
+      color:#00e5ff;
+      animation:pop 0.3s ease;
+    }
+
+    .o{
+      color:#ffeb3b;
+      animation:pop 0.3s ease;
+    }
+
+    @keyframes pop{
+      0%{
+        transform:scale(0);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    .winner{
+      background:#4caf50 !important;
+      animation:blink 0.8s infinite;
+      color:white !important;
+    }
+
+    @keyframes blink{
+      50%{
+        opacity:0.7;
+      }
+    }
+
+    button{
+      margin-top:25px;
+      padding:12px 28px;
+      border:none;
+      border-radius:30px;
+      background:#00e5ff;
+      color:black;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    button:hover{
+      transform:scale(1.1);
+      background:white;
+    }
+
+    @media(max-width:500px){
+      .board{
+        grid-template-columns:repeat(3,90px);
+      }
+
+      .cell{
+        width:90px;
+        height:90px;
+        font-size:45px;
+      }
+
+      .title{
+        font-size:38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    function TicTacToe(){
+
+      const [board, setBoard] = React.useState(Array(9).fill(""));
+      const [isXTurn, setIsXTurn] = React.useState(true);
+      const [winner, setWinner] = React.useState(null);
+      const [winningCells, setWinningCells] = React.useState([]);
+
+      const winningPatterns = [
+        [0,1,2],
+        [3,4,5],
+        [6,7,8],
+        [0,3,6],
+        [1,4,7],
+        [2,5,8],
+        [0,4,8],
+        [2,4,6]
+      ];
+
+      const checkWinner = (newBoard) => {
+
+        for(let pattern of winningPatterns){
+
+          const [a,b,c] = pattern;
+
+          if(
+            newBoard[a] &&
+            newBoard[a] === newBoard[b] &&
+            newBoard[a] === newBoard[c]
+          ){
+            setWinner(newBoard[a]);
+            setWinningCells(pattern);
+            return;
+          }
+        }
+
+        if(!newBoard.includes("")){
+          setWinner("Draw");
+        }
+      };
+
+      const handleClick = (index) => {
+
+        if(board[index] !== "" || winner){
+          return;
+        }
+
+        const newBoard = [...board];
+
+        newBoard[index] = isXTurn ? "X" : "O";
+
+        setBoard(newBoard);
+
+        checkWinner(newBoard);
+
+        setIsXTurn(!isXTurn);
+      };
+
+      const restartGame = () => {
+        setBoard(Array(9).fill(""));
+        setIsXTurn(true);
+        setWinner(null);
+        setWinningCells([]);
+      };
+
+      const getStatus = () => {
+
+        if(winner === "Draw"){
+          return "🤝 Match Draw!";
+        }
+
+        if(winner){
+          return `🎉 Player ${winner} Wins!`;
+        }
+
+        return `Player ${isXTurn ? "X" : "O"} Turn`;
+      };
+
+      return(
+        <div className="container">
+
+          <h1 className="title">Tic Tac Toe</h1>
+
+          <div className="status">
+            {getStatus()}
+          </div>
+
+          <div className="board">
+
+            {board.map((cell,index)=>(
+
+              <div
+                key={index}
+                className={`cell 
+                  ${cell === "X" ? "x" : ""}
+                  ${cell === "O" ? "o" : ""}
+                  ${winningCells.includes(index) ? "winner" : ""}
+                `}
+                onClick={()=>handleClick(index)}
+              >
+                {cell}
+              </div>
+
+            ))}
+
+          </div>
+
+          <button onClick={restartGame}>
+            Restart Game
+          </button>
+
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<TicTacToe />);
+
+  </script>
+
+</body>
+</html>

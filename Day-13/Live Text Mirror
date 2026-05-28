@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>React Live Text Mirror</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel CDN -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      background:#f4f4f4;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .container{
+      width:400px;
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      text-align:center;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      font-size:16px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      margin-bottom:20px;
+    }
+
+    .output{
+      min-height:60px;
+      background:#eeeeee;
+      padding:15px;
+      border-radius:8px;
+      font-size:18px;
+      margin-bottom:20px;
+      word-wrap:break-word;
+    }
+
+    button{
+      padding:12px 20px;
+      border:none;
+      border-radius:8px;
+      background:#dc3545;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#b02a37;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    function App() {
+
+      const [text, setText] = React.useState("");
+
+      const resetText = () => {
+        setText("");
+      };
+
+      return (
+        <div className="container">
+          <h1>Live Text Mirror</h1>
+
+          <input
+            type="text"
+            placeholder="Type something..."
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+          />
+
+          <div className="output">
+            {text || "Your text will appear here"}
+          </div>
+
+          <button onClick={resetText}>
+            Reset
+          </button>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(
+      document.getElementById("root")
+    );
+
+    root.render(<App />);
+
+  </script>
+
+</body>
+</html>
